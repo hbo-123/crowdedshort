@@ -76,15 +76,6 @@ export const FIELD_META: Record<FieldKey, FieldMeta> = {
     ],
   },
   catalystDate: { label: 'Catalyst date', kind: 'date' },
-  catalystBinary: {
-    label: 'Binary outcome?',
-    kind: 'select',
-    options: [
-      { value: '', label: 'Not entered' },
-      { value: 'yes', label: 'Yes, binary' },
-      { value: 'no', label: 'No' },
-    ],
-  },
   positionShares: { label: 'Shares short in my position', unit: 'shares', kind: 'number' },
   nav: { label: 'Portfolio NAV', unit: '{ccy}', kind: 'number' },
   maxLossMode: {
@@ -124,7 +115,7 @@ export const FIELD_GROUPS: { id: string; title: string; description?: string; fi
   {
     id: 'momentum',
     title: 'Momentum and catalyst',
-    fields: ['momentum', 'catalystType', 'catalystDate', 'catalystBinary'],
+    fields: ['momentum', 'catalystType', 'catalystDate'],
   },
   {
     id: 'position',

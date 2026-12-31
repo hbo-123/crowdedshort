@@ -23,7 +23,6 @@ export type FieldKey =
   | 'momentum'
   | 'catalystType'
   | 'catalystDate'
-  | 'catalystBinary'
   | 'positionShares'
   | 'nav'
   | 'maxLossMode'
@@ -59,7 +58,6 @@ export const EMPTY_VALUES: Values = {
   momentum: '',
   catalystType: '',
   catalystDate: '',
-  catalystBinary: '',
   positionShares: '',
   nav: '',
   maxLossMode: 'currency',
@@ -281,7 +279,7 @@ export interface Analysis {
     missing: FieldKey[]
   }
   target: { gain: number; ratio: number | null } | null
-  catalyst: { days: number | null; type: string; binary: boolean | null; past: boolean }
+  catalyst: { days: number | null; type: string; past: boolean }
   score: {
     components: ScoreComponent[]
     min: number | null
@@ -343,7 +341,7 @@ export function analyse(values: Values, weights: Weights = DEFAULT_WEIGHTS, now 
     errors.freeFloat = 'Free float cannot exceed shares outstanding'
   }
   if (values.catalystType.trim() && values.catalystType !== 'none' && !values.catalystDate.trim()) {
-    // Not an error: missing date is treated as missing data, reported below.
+    // Not an error: without a date the catalyst scores as "none or > 60 days".
   }
 
   const valid = Object.keys(errors).length === 0
@@ -476,7 +474,6 @@ export function analyse(values: Values, weights: Weights = DEFAULT_WEIGHTS, now 
   const catalyst: Analysis['catalyst'] = {
     days: catDays,
     type: catType,
-    binary: values.catalystBinary === 'yes' ? true : values.catalystBinary === 'no' ? false : null,
     past: catDays !== null && catDays < 0,
   }
 
@@ -544,21 +541,18 @@ export function analyse(values: Values, weights: Weights = DEFAULT_WEIGHTS, now 
     push('momentum', b.points, `${num.momentum > 0 ? '+' : ''}${fmtPct(num.momentum)} over one month`, b.label, [])
   } else push('momentum', null, null, null, ['momentum'])
 
-  if (catType === 'none') {
-    const b = catalystBand(null)
-    push('catalyst', b.points, 'No catalyst', b.label, [])
-  } else if (hasCatalyst && catalyst.binary === false) {
-    const b = catalystBand(null)
-    push('catalyst', b.points, `${catType} (not binary)`, b.label, [])
-  } else if (hasCatalyst && catDays !== null && catalyst.binary === true) {
-    const b = catalystBand(catDays < 0 ? null : catDays)
-    push('catalyst', b.points, catDays < 0 ? `${catType} has passed` : `${catType} in ${catDays} days`, b.label, [])
-  } else {
-    const miss: FieldKey[] = []
-    if (!catType) miss.push('catalystType')
-    if (hasCatalyst && !dates.catalystDate) miss.push('catalystDate')
-    if (catalyst.binary === null) miss.push('catalystBinary')
-    push('catalyst', null, null, null, miss)
+  {
+    const upcoming = catDays !== null && catDays >= 0 ? catDays : null
+    const b = catalystBand(upcoming)
+    const text =
+      upcoming !== null
+        ? `${upcoming} day${upcoming === 1 ? '' : 's'} to ${catType.toLowerCase()}`
+        : catDays !== null
+          ? `${catType} has passed`
+          : hasCatalyst
+            ? `${catType}: no date entered`
+            : 'No catalyst'
+    push('catalyst', b.points, text, b.label, [])
   }
 
   const totalWeight = comps.reduce((s, c) => s + c.weight, 0)
@@ -596,7 +590,7 @@ export function analyse(values: Values, weights: Weights = DEFAULT_WEIGHTS, now 
     borrow: (c) => `Expensive borrow at ${c.inputText}; high fees usually mean lendable supply is tight and could be recalled.`,
     exit: (c) => `Your own exit is slow: roughly ${c.inputText}.`,
     momentum: (c) => `Price momentum is against the short: ${c.inputText}.`,
-    catalyst: (c) => `Binary catalyst close by: ${c.inputText}.`,
+    catalyst: (c) => `Catalyst close by: ${c.inputText}.`,
   }
   const drivers = comps
     .filter((c) => c.points !== null && c.contribution !== null && c.weight > 0)

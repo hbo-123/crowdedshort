@@ -292,10 +292,7 @@ export function CatalystCard({ analysis, catalystDate }: { analysis: Analysis; c
             <span className="font-medium">
               {catalyst.past ? `${catalyst.type} passed` : `days to ${catalyst.type.toLowerCase()}`}
             </span>
-            <span className="text-muted-foreground">
-              {fmtDate(catalystDate)} ·{' '}
-              {catalyst.binary === true ? 'binary outcome' : catalyst.binary === false ? 'not binary' : 'binary unknown'}
-            </span>
+            <span className="text-muted-foreground">{fmtDate(catalystDate)}</span>
           </div>
         </div>
       )}

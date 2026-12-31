@@ -37,7 +37,6 @@ export const DEMO_CASES: DemoCase[] = [
       momentum: '-6',
       catalystType: 'Earnings',
       catalystDate: iso(t, 45),
-      catalystBinary: 'yes',
       positionShares: '150000',
       nav: '500000000',
       maxLossMode: 'pct',
@@ -75,7 +74,6 @@ export const DEMO_CASES: DemoCase[] = [
       momentum: '42',
       catalystType: 'Earnings',
       catalystDate: iso(t, 6),
-      catalystBinary: 'yes',
       positionShares: '400000',
       nav: '500000000',
       maxLossMode: 'pct',
@@ -91,7 +89,7 @@ export const DEMO_CASES: DemoCase[] = [
   {
     id: 'illiquid',
     label: 'Illiquid small-cap short',
-    summary: 'Thin volume, slow to exit, binary trial readout, borrow not yet located.',
+    summary: 'Thin volume, slow to exit, trial readout in weeks, borrow not yet located.',
     build: (t) => ({
       ...EMPTY_VALUES,
       company: 'Halden Biosciences (fictional)',
@@ -112,7 +110,6 @@ export const DEMO_CASES: DemoCase[] = [
       momentum: '4',
       catalystType: 'Trial readout',
       catalystDate: iso(t, 24),
-      catalystBinary: 'yes',
       positionShares: '500000',
       nav: '250000000',
       maxLossMode: 'pct',

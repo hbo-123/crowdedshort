@@ -20,7 +20,7 @@ const bands: [string, string, string][] = [
   ['Borrow fee', '20', '<0.5% = 1 · 0.5–2% = 4 · 2–5% = 8 · 5–10% = 12 · 10–25% = 16 · >25% = 20'],
   ['Exit liquidity (days to exit)', '15', '<0.5 = 2 · 0.5–1 = 5 · 1–2 = 8 · 2–5 = 12 · >5 = 15'],
   ['Momentum (1-month change)', '10', 'down >10% = 1 · down 10% to flat = 3 · up 0–10% = 5 · up 10–25% = 8 · up >25% = 10'],
-  ['Catalyst (days to binary event)', '10', 'none or >60 = 2 · 31–60 = 4 · 15–30 = 6 · 8–14 = 8 · within 7 = 10'],
+  ['Catalyst (days to next catalyst)', '10', 'none or >60 = 2 · 31–60 = 4 · 15–30 = 6 · 8–14 = 8 · within 7 = 10'],
 ]
 
 const sources: { name: string; body: string }[] = [
